@@ -18,6 +18,18 @@ Only the applet compilation step requires a separate JDK 8 compiler.
 
 > **Note:** If you increase the target version beyond 1.1, the resulting `.cap` file may not run on all JavaCards.
 
+## Nix development shell
+
+```bash
+nix-shell
+mvn clean verify
+```
+
+Provides pinned JDKs 25/8, Maven, Grype, GPG and JavaCard SDK 3.0.5 (Oracle
+license applies). Compiler/SDK paths are supplied automatically without changing
+`.mvn/maven.config`. Missing SDK API artifacts are installed into
+`~/.m2/repository`; custom repositories require [manual installation](#build).
+
 # Configuration
 
 `pom.xml` contains project-specific settings, plugins and dependencies. It inherits
